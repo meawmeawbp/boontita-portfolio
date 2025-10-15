@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio AI Tech</title>
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #1e88e5;
+      --color-secondary: #1565c0;
+      --bg: #f5f7fa;
+      --text: #333;
+      --card-bg: #ffffff;
+      --shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    html[data-theme="dark"] {
+      --bg: #121212;
+      --text: #eee;
+      --card-bg: #1e1e1e;
+      --color-primary: #1565c0;
+      --color-secondary: #1e88e5;
+      --shadow: 0 4px 6px rgba(0,0,0,0.5);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Sarabun', system-ui, -apple-system, Segoe UI, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color .3s, color .3s;
+      line-height: 1.6;
+    }
+    a { color: var(--color-primary); text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
+
+    .container { width: 90%; max-width: 960px; margin: 0 auto; padding: 2rem 0; }
+
+    header { background-color: var(--color-primary); color: var(--bg); box-shadow: var(--shadow); }
+    header .container { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; gap: 1rem; }
+    header h1 { margin: 0; font-size: 1.5rem; }
+
+    #theme-toggle { background: none; border: 2px solid var(--bg); color: var(--bg); padding: 0.5rem 1rem; border-radius: 12px; cursor: pointer; transition: background .3s, color .3s; }
+    #theme-toggle:hover { background-color: var(--bg); color: var(--color-primary); }
+
+    .hero { text-align: center; margin-bottom: 3rem; }
+    .hero h2 { font-size: 2rem; margin-bottom: 0.5rem; color: var(--color-secondary); }
+    .hero p { font-size: 1rem; max-width: 640px; margin: 0 auto; }
+
+    .portfolio h2 { font-size: 1.75rem; margin-bottom: 1rem; color: var(--color-secondary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1rem; }
+    .card-link { display: block; text-decoration: none; color: inherit; cursor: pointer; }
+    .card { background-color: var(--card-bg); border-radius: 12px; padding: 1rem; box-shadow: var(--shadow); transition: transform .2s; }
+
+    .card:hover { transform: translateY(-4px); }
+    .card h3 { margin-top: 0; font-size: 1.25rem; color: var(--color-primary); }
+
+    .backbar { display:flex; align-items:center; gap:.5rem; margin-bottom:1rem; }
+    .backbar a { font-weight: 600; }
+
+    footer { text-align: center; padding: 2rem 0; font-size: .95rem; border-top: 1px solid rgba(0,0,0,0.08); }
+
+    /* Tabs */
+    .tabs { margin: 2rem 0 1rem; border-bottom: 1px solid rgba(0,0,0,0.08); }
+    .tablist { display:flex; gap:.5rem; flex-wrap: wrap; }
+    .tablist button {
+      background: transparent;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      padding: .5rem .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: .5rem .5rem 0 0;
+    }
+    .tablist button[aria-selected="true"] {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background: color-mix(in oklab, var(--color-primary) 10%, transparent);
+    }
+    .tabpanel[hidden] { display:none !important; }
+
+    /* Images */
+    figure { margin: 0 0 1rem; }
+    figure img { width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow); }
+    figure figcaption { font-size: .9rem; color: #666; margin-top: .25rem; }
+
+    /* About & badges */
+    .about { display: grid; grid-template-columns: 180px 1fr; gap: 1rem; align-items: start; }
+    .about .avatar { width: 180px; aspect-ratio: 1/1; object-fit: cover; border-radius: 50%; box-shadow: var(--shadow); }
+    .kv { display: grid; grid-template-columns: 150px 1fr; gap: .25rem 1rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .badge { padding: .25rem .6rem; border: 1px solid rgba(0,0,0,.12); border-radius: 999px; font-size: .9rem; }
+
+    /* --- Mini cards under big sections --- */
+    .mini-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: .9rem; margin-top:.75rem;
+    }
+    .mini-link{ display:block; text-decoration:none; color:inherit; }
+    .mini-card{
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: .9rem 1rem;
+      transition: transform .2s;
+    }
+    .mini-card:hover{ transform: translateY(-3px); }
+    .mini-card h4{ margin:.1rem 0 .35rem; color: var(--color-primary); }
+    .mini-card p{ margin:0; font-size: .98rem; }
+
+    @media (max-width: 600px) {
+      header .container { flex-direction: column; }
+      .about { grid-template-columns: 1fr; }
+      .kv { grid-template-columns: 1fr; }
+    }
+
+    /* ===== ทำความสูงการ์ดให้เท่ากัน ทั้งการ์ดใหญ่ (บนสุด) และ mini-cards ===== */
+    .grid{ align-items: stretch; }                     /* ให้แทร็กของแถวดันสูงเท่ากัน */
+    .grid > a.card-link{ height:100%; }               /* ตัว a ในกริดต้องยืดเต็มเซลล์ */
+    .grid > a.card-link > .card{
+      height:100%;                                    /* การ์ดข้างในยืดเต็มความสูง */
+      display:flex; flex-direction:column;            /* เนื้อหาจัดเป็นคอลัมน์ */
+    }
+
+    /* mini cards ใต้กล่องใหญ่ */
+    .mini-grid{ align-items: stretch; }
+    .mini-grid > a.mini-link{ height:100%; }
+    .mini-grid > a.mini-link > .mini-card{
+      height:100%;
+      display:flex; flex-direction:column;
+    }
+
+    /* (ทางเลือก) เผื่อหัวข้อยาวทำให้ดูเอียง ตรึงความสูงบรรทัดหัวเรื่องให้เท่ากัน */
+    .grid .card h3{ min-height:2.6em; line-height:1.3; }
+    .mini-grid .mini-card h4{ min-height:2.4em; line-height:1.3; }
+
+    /* (ทางเลือก) ถ้าอยากให้การ์ดในกริดมีขั้นต่ำใกล้เคียงกัน */
+    .grid .card{ min-height:160px; }
+    .mini-grid .mini-card{ min-height:140px; }
+
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <div class="container">
+      <h1>Portfolio AI Tech</h1>
+      <button id="theme-toggle" type="button" aria-label="สลับธีม">สลับธีมมืด/สว่าง</button>
+    </div>
+  </header>
+
+  <main id="app" class="container" role="main" aria-live="polite"></main>
+
+  <footer>
+    © 2025 meawmeawbp — ติดต่อ: <a href="mailto:youremail@example.com">meawmeawbp@gmail.com</a>
+  </footer>
+
+  <script>
+    // --- Theme toggle (stores preference) ---
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved) document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) {}
+    })();
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
+    // --- Simple hash router (single-file) ---
+    const $ = (sel) => document.querySelector(sel);
+    const app = $('#app');
+
+    const pages = {
+      home: `
+        <section class="hero">
+          <h2>ผลงานเกี่ยวกับเทคโนโลยีปัญญาประดิษฐ์ (AI Technologies)</h2>
+          <p>รวบรวมผลงานด้าน AI, Machine Learning, และ Data Science</p>
+        </section>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <div class="tablist" role="tablist" aria-label="เลือกเนื้อหาหน้าแรก">
+            <button id="tabbtn-works" role="tab" aria-controls="tab-works" aria-selected="true">ผลงานของฉัน</button>
+            <button id="tabbtn-awards" role="tab" aria-controls="tab-awards" aria-selected="false">รางวัลที่เคยได้รับ</button>
+            <button id="tabbtn-about" role="tab" aria-controls="tab-about" aria-selected="false">เกี่ยวกับฉัน</button>
+          </div>
+        </div>
+
+        <!-- แผง 1: ผลงาน -->
+        <section class="portfolio" id="tab-works" role="tabpanel" aria-labelledby="tabbtn-works">
+          <h2>ผลงานของฉัน</h2>
+          <h4>กดเพื่อดูรายละเอียด</h4>
+          <div class="grid">
+
+            <a class="card-link" href="#/project-dementia-audio" aria-label="Dementia Detection from Audio">
+              <div class="card">
+                <h3>Dementia Detection from Audio</h3>
+                <p>คัดกรองภาวะสมองเสื่อมจาก “เสียงพูด” แบบไม่รุกราน ต้นทุนต่ำ ใช้กับการสกรีนเบื้องต้นได้</p>
+              </div>
+            </a>
+
+            <a class="card-link" href="#/project-sitsure" aria-label="Sitsure Office Syndrome AI">
+              <div class="card">
+                <h3>Sitsure (AI Office Syndrome)</h3>
+                <p>ระบบ AI ตรวจจับท่านั่ง แจ้งเตือนผ่านมือถือ ลดความเสี่ยง Office Syndrome</p>
+              </div>
+            </a>
+
+            <a class="card-link" href="#/project-soil4in1" aria-label="Soil Quality 4in1">
+              <div class="card">
+                <h3>Soil Quality 4in1</h3>
+                <p>ตรวจวัด NPK ความชื้น pH + GPS แบบเรียลไทม์ โดยไม่ใช้สารเคมี</p>
+              </div>
+            </a>
+
+            <a class="card-link" href="#/project-plantcondo" aria-label="Plant Condo">
+              <div class="card">
+                <h3>Plant Condo</h3>
+                <p>นวัตกรรมปลูกผักพื้นที่จำกัด ใช้เศษอาหารเป็นปุ๋ย + รดน้ำอัตโนมัติ</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- ===== บล็อคใหญ่ 1 ===== -->
+          <section class="card" style="margin-top:1rem">
+            <h3>โครงงาน/นวัตกรรม (ตัวอย่างเด่น)</h3>
+            <ul>
+              <li><strong>Sitsure</strong> — เครื่องตรวจจับออฟฟิศซินโดรมด้วย AI</li>
+              <li><strong>Plant Condo</strong> — ระบบปลูกผักพื้นที่จำกัด + รดน้ำอัตโนมัติ</li>
+              <li><strong>ระบบตรวจวัดแร่ธาตุหลักภายในดิน</strong> โดยใช้หลักการสะท้อนของแสง</li>
+              <li><strong>การทำนายความหวานของแตงโม</strong> โดยไม่ทำลาย</li>
+            </ul>
+
+            <!-- mini-cards: โครงงาน/นวัตกรรม -->
+            <div class="mini-grid" aria-label="โครงงาน/นวัตกรรม แบบย่อ">
+              <a class="mini-link" href="#/project-sitsure" aria-label="Sitsure — เครื่องตรวจจับออฟฟิศซินโดรมด้วย AI">
+                <div class="mini-card">
+                  <h4>Sitsure — เครื่องตรวจจับออฟฟิศซินโดรมด้วย AI</h4>
+                  <p>ตรวจจับท่านั่งเรียลไทม์ แจ้งเตือนผ่านมือถือ ลดความเสี่ยง WMSDs</p>
+                </div>
+              </a>
+              <a class="mini-link" href="#/project-plantcondo" aria-label="Plant Condo — ระบบปลูกผักพื้นที่จำกัด + รดน้ำอัตโนมัติ">
+                <div class="mini-card">
+                  <h4>Plant Condo — ระบบปลูกผักพื้นที่จำกัด + รดน้ำอัตโนมัติ</h4>
+                  <p>Micro:bit วัดความชื้น ควบคุมปั๊มอัตโนมัติ ใช้เศษอาหารเป็นปุ๋ย</p>
+                </div>
+              </a>
+              <a class="mini-link" href="#/project-soil4in1" aria-label="ระบบตรวจวัดแร่ธาตุหลักภายในดิน">
+                <div class="mini-card">
+                  <h4>ระบบตรวจวัดแร่ธาตุหลักภายในดิน</h4>
+                  <p>NPK/ความชื้น/pH ด้วยหลักการสะท้อนของแสง + GPS</p>
+                </div>
+              </a>
+              <a class="mini-link" href="#/project-watermelon" aria-label="การทำนายความหวานของแตงโม โดยไม่ทำลาย">
+                <div class="mini-card">
+                  <h4>การทำนายความหวานของแตงโม (ไม่ทำลาย)</h4>
+                  <p>ประเมิน Brix จากสัญญาณ/ภาพ โดยไม่ต้องเจาะผล</p>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <!-- ===== บล็อคใหญ่ 2 ===== -->
+          <section class="card" style="margin-top:1rem">
+            <h3>โครงงาน STEM/วิทยาศาสตร์/คอมพิวเตอร์</h3>
+            <ul>
+              <li>STEM: รองเท้าที่ส่องสว่าง</li>
+              <li>STEM: Plant Condo และระบบรดน้ำอัจฉริยะภายในสวนส้ม</li>
+              <li>วิทยาศาสตร์: การทำปุ๋ยพาวเวอร์เรนเจอร์</li>
+              <li>คอมพิวเตอร์ (ซอฟต์แวร์): ระบบบริหารจัดการชั้นเรียน โรงเรียนพะเยาพิทยาคม</li>
+              <li>คณิตศาสตร์: การพับกระดาษ … และโพลีฮีดรอนโดม</li>
+            </ul>
+
+            <!-- mini-cards: STEM/วิทยาศาสตร์/คอมพิวเตอร์ -->
+            <div class="mini-grid" aria-label="โครงงาน STEM แบบย่อ">
+              <a class="mini-link" href="#/stem-shoelights">
+                <div class="mini-card">
+                  <h4>STEM: รองเท้าที่ส่องสว่าง</h4>
+                  <p>วงจรไฟฟ้าเพื่อความปลอดภัยยามค่ำคืน ออกแบบให้เบา-ทน</p>
+                </div>
+              </a>
+              <a class="mini-link" href="#/stem-plantcondo-orange">
+                <div class="mini-card">
+                  <h4>STEM: Plant Condo & ระบบรดน้ำอัจฉริยะในสวนส้ม</h4>
+                  <p>วัดความชื้นดิน + ปั๊มน้ำอัตโนมัติ ลดการใช้น้ำและแรงงาน</p>
+                </div>
+              </a>
+              <a class="mini-link" href="#/science-fertilizer-ranger">
+                <div class="mini-card">
+                  <h4>วิทยาศาสตร์: การทำปุ๋ยพาวเวอร์เรนเจอร์</h4>
+                  <p>ควบคุมตัวแปร ทดลองผลกับการเจริญเติบโตของพืช</p>
+                </div>
+              </a>
+              <a class="mini-link" href="#/software-classroom">
+                <div class="mini-card">
+                  <h4>คอมพิวเตอร์ (ซอฟต์แวร์): ระบบบริหารจัดการชั้นเรียน</h4>
+                  <p>จัดตาราง สื่อการสอน และติดตามงานเรียน</p>
+                </div>
+              </a>
+              <a class="mini-link" href="#/math-origami-polyhedron">
+                <div class="mini-card">
+                  <h4>คณิตศาสตร์: การพับกระดาษ & โพลีฮีดรอนโดม</h4>
+                  <p>เรียนเรขาคณิตเชิงลึกผ่านงานประดิษฐ์และโครงสร้างโดม</p>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <!-- ===== บล็อคใหญ่ 3 (คงเดิม) ===== -->
+          <section class="card" style="margin-top:1rem">
+            <h3>การแข่งขัน/ทดสอบความสามารถ</h3>
+            <ul>
+              <li>การแข่งขันหุ่นยนต์: ระดับกลาง, ผสม, และระดับสูง</li>
+              <li>การทดสอบความสามารถทางฟิสิกส์</li>
+            </ul>
+            <div class="grid" style="margin-top:1rem">
+              <figure>
+                <img src="assets/skill-robot-mid.jpg" alt="การแข่งขันหุ่นยนต์ ระดับกลาง">
+                <figcaption>หุ่นยนต์ ระดับกลาง</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/skill-robot-mix.jpg" alt="การแข่งขันหุ่นยนต์ ผสม">
+                <figcaption>หุ่นยนต์ ผสม</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/skill-robot-advanced.jpg" alt="การแข่งขันหุ่นยนต์ ระดับสูง">
+                <figcaption>หุ่นยนต์ ระดับสูง</figcaption>
+              </figure>
+            </div>
+          </section>
+        </section>
+
+        <!-- แผง 2: รางวัล -->
+        <section class="portfolio tabpanel" id="tab-awards" role="tabpanel" aria-labelledby="tabbtn-awards" hidden>
+          <h2>รางวัลที่เคยได้รับ</h2>
+          <div class="grid">
+            <div class="card">
+              <figure>
+                <img src="assets/award-nia.jpg" alt="รางวัลชนะเลิศ NIA - Sitsure">
+                <figcaption>รางวัลชนะเลิศ — สำนักงานนวัตกรรมแห่งชาติ (NIA)</figcaption>
+              </figure>
+              <h3>Sitsure — AI INNOVATORS BOOTCAMP 2024</h3>
+              <p>เครื่องตรวจจับออฟฟิศซินโดรมด้วย AI ช่วยเตือนและปรับพฤติกรรมการนั่งทำงาน</p>
+            </div>
+
+            <div class="card">
+              <figure>
+                <img src="assets/award-tngia-2023.jpg" alt="Thailand New Gen Inventors Award 2023">
+                <figcaption>Thailand New Gen Inventors Award 2023 — เหรียญทอง กลุ่มเกษตร</figcaption>
+              </figure>
+              <h3>Plant Condo — เหรียญทอง กลุ่มการเกษตร</h3>
+              <p>นวัตกรรมปลูกผักพื้นที่จำกัด ใช้เศษอาหารเป็นปุ๋ย + รดน้ำอัตโนมัติ</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- แผง 3: เกี่ยวกับฉัน -->
+        <section class="portfolio tabpanel" id="tab-about" role="tabpanel" aria-labelledby="tabbtn-about" hidden>
+          <h2>เกี่ยวกับฉัน</h2>
+
+          <div class="card about" style="margin-bottom:1rem">
+            <img class="avatar" src="assets/me.jpg" alt="รูปโปรไฟล์">
+            <div>
+              <h3 style="margin-top:0">เด็กหญิงบุญฐติา พรรณกลุ (Boontita Phankul)</h3>
+              <div class="kv">
+                <div><strong>วันเกิด</strong></div><div>22 เมษายน 2551 (อายุ 16 ปี)</div>
+                <div><strong>สัญชาติ/ศาสนา</strong></div><div>ไทย / พุทธ</div>
+                <div><strong>หมู่เลือด</strong></div><div>O</div>
+                <div><strong>การศึกษา</strong></div>
+                <div>สายวิทย์–คณิต ห้องเรียนพิเศษ SMTE และ The Gifted Math (ภาคเหนือ)</div>
+                <div><strong>ติดต่อ</strong></div>
+                <div>โทร 064-243-9914 · อีเมล <a href="mailto:meawmeawbp@gmail.com">meawmeawbp@gmail.com</a></div>
+                <div><strong>ที่อยู่</strong></div>
+                <div>289 หมู่ 13 ต.ท่าวังทอง อ.เมือง จ.พะเยา 56000</div>
+                <div><strong>โซเชียล</strong></div><div>meawmeawBP</div>
+              </div>
+              <p style="margin:.75rem 0 0"><em>“ความผิดพลาดไม่ใช่จุดสิ้นสุด แต่คือจุดเริ่มต้นของการเรียนรู้ใหม่”</em></p>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card">
+              <h3>ทักษะหลัก</h3>
+              <ul>
+                <li>เขียนโปรแกรม: Blockcode, Python, C, C++, HTML</li>
+                <li>Machine Learning: เทรน AI/ML ด้วย Python (มีพื้นฐานและประสบการณ์)</li>
+                <li>ซอฟต์แวร์: Microsoft Office, Photoshop, Flash</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>งานอดิเรก</h3>
+              <div class="badges">
+                <span class="badge">เล่นเปียโน</span>
+                <span class="badge">ปลูกต้นไม้</span>
+                <span class="badge">ฟังเพลง</span>
+                <span class="badge">ดูซีรีส์กับครอบครัว</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      `,
+
+      /* ---------- หน้าโปรเจกต์ที่มีอยู่ ---------- */
+      'project-chatbot': `
+        <nav class="backbar"><a href="#/">← กลับหน้าแรก</a></nav>
+        <article>
+          <h2>AI Chatbot — Soil Advisor</h2>
+          <figure>
+            <img src="assets/project-chatbot.jpg" alt="AI Chatbot - Soil Advisor">
+            <figcaption>ตัวอย่างหน้าใช้งานแชตบอทแนะนำการปรับปรุงคุณภาพดิน</figcaption>
+          </figure>
+          <p>แชตบอทสำหรับวิเคราะห์คุณภาพดินและให้คำแนะนำการปรับปรุง (ปุ๋ย/พืชเหมาะสม) โดยใช้ Retrieval-Augmented Generation (RAG) + ฐานความรู้การเกษตรไทย</p>
+          <ul>
+            <li>เทคโนโลยี: Python, FastAPI, FAISS, OpenAI API</li>
+            <li>ฟีเจอร์: อัปโหลดผลตรวจดิน (CSV/ภาพ), สรุปอัตโนมัติ, อ้างอิงแหล่งข้อมูล</li>
+            <li>ผลลัพธ์: ลดการใช้ปุ๋ยเฉลี่ย 18% จากโครงการนำร่อง 40 แปลง</li>
+          </ul>
+        </article>
+      `,
+      'project-sitsure': `
+        <nav class="backbar"><a href="#/">← กลับหน้าแรก</a></nav>
+        <article>
+          <h2>Sitsure — เครื่องตรวจจับออฟฟิศซินโดรมด้วย AI</h2>
+          <figure>
+            <img src="assets/project-sitsure.jpg" alt="Sitsure - AI Office Syndrome Detector">
+            <figcaption>ต้นแบบ Sitsure และหน้าจอแจ้งเตือนบนมือถือ</figcaption>
+          </figure>
+          <h3>เทคโนโลยี</h3>
+          <ul>
+            <li>MediaPipe / Teachable Machine</li>
+            <li>ESP32 / ESP32-CAM + แอปมือถือ</li>
+            <li>แจ้งเตือนและบันทึกสถิติ</li>
+          </ul>
+          <h3>รางวัล</h3>
+          <ul>
+            <li>ชนะเลิศ — สำนักงานนวัตกรรมแห่งชาติ (NIA)</li>
+            <li>AI Innovators Bootcamp 2024 — Certificate</li>
+          </ul>
+        </article>
+      `,
+      'project-soil4in1': `
+        <nav class="backbar"><a href="#/">← กลับหน้าแรก</a></nav>
+        <article>
+          <h2>ระบบตรวจสอบคุณภาพดิน 4in1</h2>
+          <figure>
+            <img src="assets/project-soil4in1.jpg" alt="Soil Quality 4in1">
+            <figcaption>อุปกรณ์ตรวจวัดคุณภาพดินแบบพกพา และหน้าจอเว็บแอป</figcaption>
+          </figure>
+          <ul>
+            <li>Arduino + MCU3001, ความชื้น, pH, GPS</li>
+            <li>ดูผลเรียลไทม์บนมือถือ/แท็บเล็ต</li>
+          </ul>
+          <p><strong>รางวัล:</strong> TNGIA 2025 — เหรียญทอง กลุ่มการเกษตร</p>
+        </article>
+      `,
+      'project-plantcondo': `
+        <nav class="backbar"><a href="#/">← กลับหน้าแรก</a></nav>
+        <article>
+          <h2>Plant Condo — นวัตกรรมปลูกผักพื้นที่จำกัด</h2>
+          <figure>
+            <img src="assets/project-plantcondo.jpg" alt="Plant Condo">
+            <figcaption>โครงสร้าง Plant Condo และระบบรดน้ำอัตโนมัติ</figcaption>
+          </figure>
+          <p>Micro:bit (Blockcode) ตรวจวัดความชื้น ควบคุมปั๊มน้ำ ใช้เศษอาหารเป็นปุ๋ย</p>
+          <ul>
+            <li>รางวัล: TNGIA 2023 — เหรียญทอง กลุ่มการเกษตร</li>
+            <li>นำเสนอใน 9th International Student Congress 2023 (ออสเตรีย)</li>
+          </ul>
+        </article>
+      `,
+
+      /* ---------- หน้าใหม่ที่ลิงก์จากกล่องเล็ก ---------- */
+      'project-dementia-audio': `
+        <nav class="backbar"><a href="#/">← กลับหน้าแรก</a></nav>
+        <article>
+          <h2>Dementia Detection from Audio — สรุปโครงการ</h2>
+
+          <figure>
+            <img src="assets/project-dementia.jpg" alt="Dementia Detection from Audio">
+            <figcaption>แนวคิด: ใช้สัญญาณเสียงพูด/สนทนา เพื่อคัดกรองความเสี่ยงภาวะสมองเสื่อมแบบไม่รุกราน</figcaption>
+          </figure>
+
+          <h3>วัตถุประสงค์</h3>
+          <ul>
+            <li>ใช้ “เสียงพูดธรรมชาติ” เป็นตัวชี้วัดเบื้องต้น เพื่อตรวจจับความเสี่ยงภาวะสมองเสื่อม/อัลไซเมอร์</li>
+            <li>ออกแบบวิธีที่ <em>ต้นทุนต่ำ เร็ว</em> และ <em>เข้าถึงง่าย</em> เหมาะกับคลินิกชุมชน/เทเลเมดิซีน</li>
+          </ul>
+
+          <h3>ข้อมูลและการเตรียมข้อมูล</h3>
+          <ul>
+            <li>ชนิดข้อมูล: คลิปเสียงคำพูด/บทสัมภาษณ์สั้น ๆ (เรื่องราวประจำวัน การบรรยายภาพ ฯลฯ)</li>
+            <li>การทำความสะอาด: ตัดเสียงรบกวน, ปรับ sampling rate, ทำเสียงให้ดังพอดี (normalization)</li>
+            <li>การแบ่งชุด: train/validation/test และทำสมดุลคลาส (ถ้ากลุ่มผู้ป่วยน้อย)</li>
+          </ul>
+
+          <h3>คุณลักษณะจากเสียง (Features)</h3>
+          <ul>
+            <li><strong>Acoustic/Prosodic:</strong> MFCCs, pitch/F0, formants, jitter, shimmer, energy, speaking rate</li>
+            <li><strong>Linguistic (จากถอดเสียง):</strong> ความยาวประโยค, ความหลากหลายคำศัพท์, การหยุดชะงัก/ซ้ำคำ</li>
+            <li><strong>Time–Frequency:</strong> log-mel spectrogram สำหรับป้อนเข้า CNN/CRNN</li>
+          </ul>
+
+          <h3>แบบจำลอง</h3>
+          <ul>
+            <li><strong>Classical ML:</strong> SVM, Random Forest, Gradient Boosting กับสถิติของเสียง</li>
+            <li><strong>Deep Learning:</strong> CNN/CRNN บนสเปกโตรแกรม หรือ RNN/Transformer กับลำดับคุณลักษณะ</li>
+            <li><strong>Late/Hybrid Fusion:</strong> ผสานสัญญาณเสียง + ข้อความที่ถอดเสียง</li>
+          </ul>
+
+          <h3>การประเมินผล</h3>
+          <ul>
+            <li>ตัวชี้วัด: Accuracy, F1, ROC-AUC, Sensitivity/Specificity</li>
+            <li>ตรวจสอบความทนทาน: cross-validation, ทดสอบกับไมโครโฟน/สภาพแวดล้อมที่ต่างกัน</li>
+          </ul>
+
+          <h3>ประโยชน์เชิงระบบสุขภาพ</h3>
+          <ul>
+            <li>ช่วยแพทย์ “สกรีนเบื้องต้น” เพื่อคัดกรองผู้ที่ควรส่งตรวจเพิ่มเติม (เช่น แบบทดสอบทางปัญญา/สมอง)</li>
+            <li>ใช้งานนอกโรงพยาบาล: โทรศัพท์/แอป นำไปสู่การเฝ้าระวังที่บ้าน ลดภาระหน่วยบริการ</li>
+          </ul>
+
+          <h3>ข้อควรระวังและจริยธรรม</h3>
+          <ul>
+            <li>ความเป็นส่วนตัวของข้อมูลเสียง/ตัวตนผู้พูด, การจัดเก็บ/เข้ารหัสอย่างปลอดภัย</li>
+            <li>อคติของโมเดล (เพศ/อายุ/สำเนียง/ภาษา) ต้องตรวจสอบและแก้ไข</li>
+            <li>ผลลัพธ์เป็นเครื่องมือช่วยตัดสินใจ <em>ไม่ใช่</em> การวินิจฉัยทางการแพทย์โดยลำพัง</li>
+          </ul>
+
+          <h3>แผนสร้างต้นแบบอย่างย่อ</h3>
+          <ol>
+            <li>รวบรวมคลิปเสียง &gt; ทำความสะอาด &gt; ตัดช่วงพูด</li>
+            <li>สกัด MFCCs/Prosody + สร้างสเปกโตรแกรม (librosa)</li>
+            <li>ฝึกโมเดล baseline (SVM/GBDT) และโมเดล CNN/CRNN</li>
+            <li>รายงาน Accuracy/F1/ROC-AUC + อธิบายคุณลักษณะที่มีผล (SHAP/Grad-CAM)</li>
+            <li>ทำหน้าเว็บเดโมอัปโหลดไฟล์เสียงและแสดงผลคาดการณ์</li>
+          </ol>
+
+          <p style="margin-top:1rem;font-size:.95rem"><em>สรุปอิงจากไฟล์: Dementia Detection from Audio</em></p>
+        </article>
+      `,
+
+
+      'project-watermelon': `
+        <nav class="backbar"><a href="#/">← กลับหน้าแรก</a></nav>
+        <article>
+          <h2>การทำนายความหวานของแตงโม (ไม่ทำลาย)</h2>
+          <p>แนวทางประเมินค่าความหวาน (Brix) โดยอาศัยสัญญาณ/ภาพ/สเปกตรัม เพื่อลดการสูญเสียจากการสุ่มเจาะผล</p>
+          <ul>
+            <li>วิธีการ: ถ่ายภาพ/ใช้เซ็นเซอร์ → ประมวลผล → โมเดลคาดการณ์</li>
+            <li>ประโยชน์: คัดเกรดได้สม่ำเสมอ รวดเร็ว เหมาะกับไร่และหน้าร้าน</li>
+          </ul>
+        </article>
+      `,
+      'stem-shoelights': `
+        <nav class="backbar"><a href="#/">← กลับหน้าแรก</a></nav>
+        <article>
+          <h2>STEM: รองเท้าที่ส่องสว่าง</h2>
+          <p>บูรณาการไฟฟ้าและการออกแบบผลิตภัณฑ์ สร้างรองเท้าที่มีแสงเพื่อความปลอดภัยยามค่ำคืน</p>
+        </article>
+      `,
+      'stem-plantcondo-orange': `
+        <nav class="backbar"><a href="#/">← กลับหน้าแรก</a></nav>
+        <article>
+          <h2>STEM: Plant Condo & ระบบรดน้ำอัจฉริยะในสวนส้ม</h2>
+          <p>วัดความชื้นดิน + ควบคุมปั๊มน้ำอัตโนมัติ ลดการใช้น้ำและแรงงาน</p>
+        </article>
+      `,
+      'science-fertilizer-ranger': `
+        <nav class="backbar"><a href="#/">← กลับหน้าแรก</a></nav>
+        <article>
+          <h2>วิทยาศาสตร์: การทำปุ๋ยพาวเวอร์เรนเจอร์</h2>
+          <p>ทดลองสูตรปุ๋ยจากวัสดุท้องถิ่น ควบคุมตัวแปรและประเมินผลต่อการเจริญเติบโต</p>
+        </article>
+      `,
+      'software-classroom': `
+        <nav class="backbar"><a href="#/">← กลับหน้าแรก</a></nav>
+        <article>
+          <h2>คอมพิวเตอร์ (ซอฟต์แวร์): ระบบบริหารจัดการชั้นเรียน</h2>
+          <p>เว็บแอปสำหรับจัดตาราง สื่อการสอน และติดตามงานของนักเรียน/ครู</p>
+        </article>
+      `,
+      'math-origami-polyhedron': `
+        <nav class="backbar"><a href="#/">← กลับหน้าแรก</a></nav>
+        <article>
+          <h2>คณิตศาสตร์: การพับกระดาษ & โพลีฮีดรอนโดม</h2>
+          <p>เรียนรู้เรขาคณิตเชิงลึกผ่านงานประดิษฐ์และการประกอบโครงสร้างโดม</p>
+        </article>
+      `,
+    };
+
+    function render() {
+      const hash = location.hash.replace(/^#\//, '') || 'home';
+      app.innerHTML = pages[hash] || pages.home;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.title = hash === 'home' ? 'Portfolio AI Tech' : `${hash} — Portfolio AI Tech`;
+      if (hash === 'home') initTabs();
+    }
+
+    function initTabs(){
+      const buttons = Array.from(document.querySelectorAll('.tablist [role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+      const activate = id => {
+        buttons.forEach(b => {
+          const on = b.id === `tabbtn-${id}`;
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+          b.tabIndex = on ? 0 : -1;
+        });
+        panels.forEach(p => p.hidden = p.id !== `tab-${id}`);
+      };
+      buttons.forEach(btn=>{
+        btn.addEventListener('click', ()=> activate(btn.id.replace('tabbtn-','')));
+        btn.addEventListener('keydown', e=>{
+          const i = buttons.indexOf(btn);
+          if(e.key==='ArrowRight'){ e.preventDefault(); buttons[(i+1)%buttons.length].click(); }
+          if(e.key==='ArrowLeft'){ e.preventDefault(); buttons[(i-1+buttons.length)%buttons.length].click(); }
+        });
+      });
+      activate('works');
+    }
+
+    window.addEventListener('hashchange', render);
+    render();
+  </script>
+</body>
+</html>
